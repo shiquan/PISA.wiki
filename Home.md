@@ -14,4 +14,4 @@ Single-cell RNA-seq protocols, such as multiplex barcoding or droplet-based, pro
   - Fix bugs and improve preformance.
 
 * 0.0.0.9999  2019/05/19
- - Init.
+  - Init.
