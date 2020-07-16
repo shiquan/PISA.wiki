@@ -17,15 +17,21 @@ PISA parse -config 10X_3end_scRNA_readStructV3.json -1 reads.fq -report fastq_re
 ```
 ### 2. Align reads with STAR
 ```
-STAR --outSAMmultNmax 1 --outStd SAM --outSAMunmapped Within --runThreadN t \
+//  From PISA v0.4, the mapping quality score of the read map to not only one exonic location but also non-exonic loci can be adjusted. This 
+//  method requires the aligner prints all locations in the SAM. STAR outputs all hits in default.
+
+STAR --outStd SAM --outSAMunmapped Within --runThreadN 5 \
      --genomeDir refdata-cellranger-GRCh38-3.0.0/star --readFilesIn reads.fq 1>aln.sam
 ```
 ### 3. Convert SAM to BAM
 ```
-PISA sam2bam -o aln.bam -report alignment_report.csv -@ 5 aln.sam 
+// The following command converts SAM to BAM file and adjust the mapping quality score of multi-hits.
+PISA sam2bam -report alignment_report.csv -@ 5 -adjust-mapq -gtf refdata-cellranger-GRCh38-3.0.0/genes/genes.gtf -o aln.bam
+
 ```
 ### 4. Sort BAM by genomics coordinate
 ```
+// samtools or Picard.jar can also be used to sort bam.
 sambamba sort -t 5 -o sorted.bam aln.bam
 ```
 
@@ -36,22 +42,18 @@ PISA anno -gtf refdata-cellranger-GRCh38-3.0.0/genes/genes.gtf -o anno.bam -@ 5 
 
 ### 6. UMIs correction for one cell in one gene
 ```
-PISA corr -tag UB -tags-block CB,GN -o final.bam -@ 5 anno.bam
+PISA corr -tag UR -new-tag UB -tags-block CB,GN -cr -o final.bam -@ 5 anno.bam
 ```
 
-### 7. Count UMIs per Cell
+### 7. Generate Cell X Gene expression matrix
 ```
-PISA attrcnt -cb CB -tags UB,GN -o umi_gene_counts.tsv -@ 5 -dedup final.bam
+mkdir raw_gene_expression
+PISA count -tag CB -anno-tag GN -umi UB -outdir raw_gene_expression -@ 5 final.bam
+```
 
-# The following step pick the top 1000 cells based on UMIs
-sort -k3,3nr umi_gene_counts.tsv |head -n 1000 |cut -f1 > cell_barcodes.txt 
-```
 Note:
-umi_gene_counts.tsv include unique UMIs and genes per cell. User can future call cells from the file by drawing knee plot or other methods such as [EmptyDrops](https://bioconductor.org/packages/release/bioc/html/DropletUtils.html) which is a nice R package and designed to distinguish real cells with empty drops.
+The directory *raw_gene_expression* includes the raw gene expression matrix in MEX format. Users can future call cells from this matrix. For future information, please refer to [EmptyDrops](https://bioconductor.org/packages/release/bioc/html/DropletUtils.html).
 
-### 8. Generate Cell X Gene expression matrix
-```
-PISA count -tag CB -anno-tag GN -umi UB -list cell_barcodes.txt -o gene_counts.tsv -@ 5 final.bam
-```
+
 ### Notes
-Analysis results of cellrangerV3 of same data can be found at: [https://support.10xgenomics.com/single-cell-gene-expression/datasets/3.0.0/pbmc_1k_v3](https://support.10xgenomics.com/single-cell-gene-expression/datasets/3.0.0/pbmc_1k_v3).
+Analysis results of cellrangerV3 of the same data can be found at [https://support.10xgenomics.com/single-cell-gene-expression/datasets/3.0.0/pbmc_1k_v3](https://support.10xgenomics.com/single-cell-gene-expression/datasets/3.0.0/pbmc_1k_v3).
