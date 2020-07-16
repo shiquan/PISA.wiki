@@ -52,7 +52,7 @@ PISA count -tag CB -anno-tag GN -umi UB -outdir raw_gene_expression -@ 5 final.b
 ```
 
 Note:
-The directory *raw_gene_expression* includes the raw gene expression matrix in MEX format. Users can future call cells from this matrix. For future information, please refer to [EmptyDrops](https://bioconductor.org/packages/release/bioc/html/DropletUtils.html).
+The directory *raw_gene_expression* includes the raw gene expression matrix in MEX format. Users can future select the valid cells and filter empty drops from this matrix. Or just pick the cells with top 1,000 UMIs. For more information, please refer to [EmptyDrops](https://bioconductor.org/packages/release/bioc/html/DropletUtils.html).
 
 
 ### Notes
