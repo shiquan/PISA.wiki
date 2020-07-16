@@ -1,5 +1,12 @@
 PISA is a suite of programs for processing and interacting with single-cell high-throughput sequencing data. The idea of PISA is trying to process different kinds of single-cell data into the universal file format with high performance. It is flexible and *NOT* designed for a specific library or platform. Users could use it to combine with the current-stat-of-art software to normalize and analyze single-cell sequencing data.
 
+# INSTALL
+```
+$ git clone https://github.com/shiquan/PISA
+$ cd PISA
+$ make
+```
+
 # SYNOPSIS
 PISA [parse](https://github.com/shiquan/PISA/wiki/2.-Parse-cell-barcodes-and-UMIs-from-raw-FASTQ) -config read_structure.json -1 reads.fq -report fastq_report.csv reads_1.fq.gz reads_2.fq.gz
 
