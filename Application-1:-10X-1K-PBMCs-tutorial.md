@@ -26,7 +26,7 @@ STAR --outStd SAM --outSAMunmapped Within --runThreadN 5 \
 ### 3. Convert SAM to BAM
 ```
 // The following command converts SAM to BAM file and adjust the mapping quality score of multi-hits.
-PISA sam2bam -report alignment_report.csv -@ 5 -adjust-mapq -gtf refdata-cellranger-GRCh38-3.0.0/genes/genes.gtf -o aln.bam
+PISA sam2bam -report alignment_report.csv -@ 5 -adjust-mapq -gtf refdata-cellranger-GRCh38-3.0.0/genes/genes.gtf -o aln.bam aln.sam
 
 ```
 ### 4. Sort BAM by genomics coordinate
