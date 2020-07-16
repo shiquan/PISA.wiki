@@ -40,6 +40,8 @@ sambamba sort -t 5 -o sorted.bam aln.bam
 PISA anno -gtf refdata-cellranger-GRCh38-3.0.0/genes/genes.gtf -o anno.bam -@ 5 -report anno_report.csv aln.bam
 ```
 
+### Optional step: Mark PCR duplication
+
 ### 6. UMIs correction for one cell in one gene
 ```
 PISA corr -tag UR -new-tag UB -tags-block CB,GN -cr -o final.bam -@ 5 anno.bam
