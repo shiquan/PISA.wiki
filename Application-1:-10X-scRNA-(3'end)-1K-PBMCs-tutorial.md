@@ -41,10 +41,10 @@ sambamba sort -t 5 -o sorted.bam aln.bam
 PISA anno -gtf refdata-cellranger-GRCh38-3.0.0/genes/genes.gtf -o anno.bam -@ 5 -report anno_report.csv aln.bam
 ```
 
-### 6. Mark PCR duplication
+### 6. Mark PCR duplication (Optional Step)
 ```
 // the following command tested with Picard version: 2.22.3
-java -jar picard.jar MarkDuplicates MOLECULAR_IDENTIFIER_TAG=UB BARCODE_TAG=CB I=anno.bam O=markdup.bam  M=markdup.matrix
+java -jar picard.jar MarkDuplicates MOLECULAR_IDENTIFIER_TAG=UR BARCODE_TAG=CB I=anno.bam O=markdup.bam  M=markdup.matrix
 ```
 
 ### 7. UMIs correction for one cell in one gene
