@@ -7,6 +7,7 @@
 ## The third-party programs we will use
 * STAR (https://github.com/alexdobin/STAR)
 * sambamba (https://lomereiter.github.io/sambamba/)
+* picard.jar (https://broadinstitute.github.io/picard/)
 
 ## Tutorial
 Around 50G is required for the STAR index. And 5 threads are used in the tutorial.
@@ -43,7 +44,6 @@ PISA anno -gtf refdata-cellranger-GRCh38-3.0.0/genes/genes.gtf -o anno.bam -@ 5 
 ### 6. Mark PCR duplication
 ```
 // the following command test with Picard version: 2.22.3
-// ref: https://broadinstitute.github.io/picard/
 java -jar picard.jar MarkDuplicates MOLECULAR_IDENTIFIER_TAG=UB BARCODE_TAG=CB I=anno.bam O=markdup.bam  M=markdup.matrix
 ```
 
