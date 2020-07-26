@@ -41,15 +41,15 @@ sambamba sort -t 5 -o sorted.bam aln.bam
 PISA anno -gtf refdata-cellranger-GRCh38-3.0.0/genes/genes.gtf -o anno.bam -@ 5 -report anno_report.csv aln.bam
 ```
 
-### 6. Mark PCR duplication (Optional Step)
+### 6. UMIs correction for one cell in one gene
 ```
-// the following command tested with Picard version: 2.22.3
-java -jar picard.jar MarkDuplicates MOLECULAR_IDENTIFIER_TAG=UR BARCODE_TAG=CB I=anno.bam O=markdup.bam  M=markdup.matrix
+PISA corr -tag UR -new-tag UB -tags-block CB,GN -cr -o final.bam -@ 5 anno.bam
 ```
 
-### 7. UMIs correction for one cell in one gene
+### 7. Mark PCR duplication (Optional Step)
 ```
-PISA corr -tag UR -new-tag UB -tags-block CB,GN -cr -o final.bam -@ 5 markdup.bam
+// the following command tested with Picard version: 2.22.3
+java -jar picard.jar MarkDuplicates MOLECULAR_IDENTIFIER_TAG=UB BARCODE_TAG=CB I=final.bam O=markdup.bam  M=markdup.matrix
 ```
 
 ### 8. Generate Cell X Gene expression matrix
