@@ -43,7 +43,7 @@ PISA anno -gtf refdata-cellranger-GRCh38-3.0.0/genes/genes.gtf -o anno.bam -@ 5 
 
 ### 6. Mark PCR duplication
 ```
-// the following command test with Picard version: 2.22.3
+// the following command tested with Picard version: 2.22.3
 java -jar picard.jar MarkDuplicates MOLECULAR_IDENTIFIER_TAG=UB BARCODE_TAG=CB I=anno.bam O=markdup.bam  M=markdup.matrix
 ```
 
