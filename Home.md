@@ -19,6 +19,8 @@ PISA [corr](https://github.com/shiquan/PISA/wiki/5.-UMI-or-Barcode-correction) -
 PISA [count](https://github.com/shiquan/PISA/wiki/6.-Count-gene-expression-or-peak-signals-from-annotated-BAM) -tag CB -anno-tag GN -umi UB -outdir raw_gene_expression -@ 5 final.bam
 
 # CHANGLOG
+* v0.5 2020/08/27
+  - Add bam2frag function (experimental).
 
 * v0.4  2020/07/14
   - sam2bam.c, add mapping quality adjustment method
