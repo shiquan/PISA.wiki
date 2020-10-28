@@ -21,7 +21,7 @@ PISA [count](https://github.com/shiquan/PISA/wiki/6.-Count-gene-expression-or-pe
 # CHANGLOG
 * v0.5 2020/08/27
   - Add bam2frag function (experimental).
-  - Skip secondary alignments when counting total reads.
+  - bam_anno.c, Skip secondary alignments when counting total reads.
 
 * v0.4  2020/07/14
   - sam2bam.c, add mapping quality adjustment method
