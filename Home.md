@@ -19,18 +19,22 @@ PISA [corr](https://github.com/shiquan/PISA/wiki/5.-UMI-or-Barcode-correction) -
 PISA [count](https://github.com/shiquan/PISA/wiki/6.-Count-gene-expression-or-peak-signals-from-annotated-BAM) -tag CB -anno-tag GN -umi UB -outdir raw_gene_expression -@ 5 final.bam
 
 # CHANGLOG
+* v0.6 2020/10/29
+  - `PISA attrcnt`, Skip secondary alignments before counting reads 
+  - `PISA anno` fix segments fault bugs when loading malformed GTF
+
 * v0.5 2020/08/27
-  - Add bam2frag function (experimental).
-  - bam_anno.c, Skip secondary alignments when counting total reads.
+  - Add `PISA bam2frag` function (experimental).
+  - `PISA anno` Skip secondary alignments when counting total reads.
 
 * v0.4  2020/07/14
-  - sam2bam.c, add mapping quality adjustment method
+  - `PISA sam2bam` add mapping quality adjustment method
   - rewrite UMI correction index structure to reduce memory use
   - Fix bugs.
 
 * v0.4alpha  2020/05/2
-  - bam_anno.c, use UCSC bin scheme instead of linear search for reads query gene regions. Fix the bug of misannotated antisense reads.
-  - bam_count.c, use MEX output instead of plain cell vs gene table.
+  - `PISA anno` use UCSC bin scheme instead of linear search for reads query gene regions. Fix the bug of misannotated antisense reads.
+  - `PISA count` use MEX output instead of plain cell vs gene table.
 
 * v0.3  2020/03/26
   - Fix bugs and improve preformance.
