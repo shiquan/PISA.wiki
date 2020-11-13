@@ -46,14 +46,7 @@ PISA anno -gtf refdata-cellranger-GRCh38-3.0.0/genes/genes.gtf -o anno.bam -@ 5 
 PISA corr -tag UR -new-tag UB -tags-block CB,GN -cr -o final.bam -@ 5 anno.bam
 ```
 
-### 7. Mark PCR duplication (Optional Step)
-```
-// To remove or mark duplicates for the downstream analysis, Picard MarkDuplicates is recommended. But this step has no influence on gene expression analysis since gene expression count only relies on the diversity of UMIs.
-// the following command tested with Picard version: 2.22.3
-// java -jar picard.jar MarkDuplicates MOLECULAR_IDENTIFIER_TAG=UB BARCODE_TAG=CB I=final.bam O=markdup.bam  M=markdup.matrix
-```
-
-### 8. Generate Cell X Gene expression matrix
+### 7. Generate Cell X Gene expression matrix
 ```
 mkdir raw_gene_expression
 PISA count -tag CB -anno-tag GN -umi UB -outdir raw_gene_expression -@ 5 final.bam
