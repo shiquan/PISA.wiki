@@ -19,6 +19,10 @@ PISA [corr](https://github.com/shiquan/PISA/wiki/5.-UMI-or-Barcode-correction) -
 PISA [count](https://github.com/shiquan/PISA/wiki/6.-Count-gene-expression-or-peak-signals-from-annotated-BAM) -tag CB -anno-tag GN -umi UB -outdir raw_gene_expression -@ 5 final.bam
 
 # CHANGLOG
+* v0.7 2020/11/20
+  - Introduce the PCR deduplicate method `rmdup`.
+  - Mask read and qual field as * instead of sequence for secondary alignments in the BAM file.
+
 * v0.6 2020/10/29
   - `PISA attrcnt`, Skip secondary alignments before counting reads 
   - `PISA anno` fix segments fault bugs when loading malformed GTF
