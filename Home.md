@@ -1,4 +1,4 @@
-PISA is a suite of programs for processing and interacting with single-cell high-throughput sequencing data. The idea of PISA is trying to process different kinds of single-cell data into the universal file format with high performance. It is flexible and *NOT* designed for a specific library or platform. Users could use it to combine with the current-stat-of-art software to normalize and analyze single-cell sequencing data.
+PISA is a suite of programs for processing and interacting with single-cell/-molecular high-throughput sequencing data. The idea of PISA is trying to process different kinds of single-cell data into the universal file format with high performance. It is flexible and *NOT* designed for a specific library or platform. Users could use it to combine with the current-stat-of-art software to normalize and analyze single-cell sequencing data.
 
 # INSTALL
 ```
