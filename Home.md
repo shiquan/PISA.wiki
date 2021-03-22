@@ -18,6 +18,11 @@ PISA [corr](https://github.com/shiquan/PISA/wiki/5.-UMI-or-Barcode-correction) -
 
 PISA [count](https://github.com/shiquan/PISA/wiki/6.-Count-gene-expression-or-peak-signals-from-annotated-BAM) -tag CB -anno-tag GN -umi UB -outdir raw_gene_expression -@ 5 final.bam
 
+# TODO list
+* Reduce memory usage of `count` 
+* Support loom output
+* Export unspliced matrix for velocity
+
 # CHANGLOG
 * v0.7 2020/11/20
   - Introduce the PCR deduplicate method `rmdup`.
