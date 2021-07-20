@@ -24,6 +24,11 @@ PISA [count](https://github.com/shiquan/PISA/wiki/6.-Count-gene-expression-or-pe
 * Export unspliced matrix for velocity
 
 # CHANGLOG
+* v0.8 2021/07/20
+  - Reduce memory usage of `count`
+  - Fix region query bug of `anno -bed`
+  - Add `anno -vcf` method
+
 * v0.7 2020/11/20
   - Introduce the PCR deduplicate method `rmdup`.
   - Mask read and qual field as * instead of sequence for secondary alignments in the BAM file.
