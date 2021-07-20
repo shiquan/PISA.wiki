@@ -19,9 +19,9 @@ PISA [corr](https://github.com/shiquan/PISA/wiki/5.-UMI-or-Barcode-correction) -
 PISA [count](https://github.com/shiquan/PISA/wiki/6.-Count-gene-expression-or-peak-signals-from-annotated-BAM) -tag CB -anno-tag GN -umi UB -outdir raw_gene_expression -@ 5 final.bam
 
 # TODO list
-* Reduce memory usage of `count` 
 * Support loom output
 * Export unspliced matrix for velocity
+* Upgrade `PISA parse` for faster process fastqs.
 
 # CHANGLOG
 * v0.8 2021/07/20
