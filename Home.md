@@ -24,6 +24,9 @@ PISA [count](https://github.com/shiquan/PISA/wiki/6.-Count-gene-expression-or-pe
 * Upgrade `PISA parse` for faster process fastqs.
 
 # CHANGLOG
+* v0.9 2021/10/14
+  - Rewrite `rmdup`. Not support paired reads for now.
+
 * v0.8 2021/07/20
   - Reduce memory usage of `count`
   - Fix region query bug of `anno -bed`
