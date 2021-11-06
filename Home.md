@@ -24,6 +24,10 @@ PISA [count](https://github.com/shiquan/PISA/wiki/6.-Count-gene-expression-or-pe
 * Upgrade `PISA parse` for faster process fastqs.
 
 # CHANGLOG
+* v0.10a 2021/11/06
+  - `PISA count` support count spliced and unspliced reads by using `-ttype` option.
+  - `PISA count` support count from multiple bam files.
+
 * v0.9 2021/10/14
   - Rewrite `rmdup`. Not support paired reads for now.
 
