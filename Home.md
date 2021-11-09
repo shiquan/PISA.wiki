@@ -1,4 +1,4 @@
-PISA is a suite of programs for processing and interacting with single-cell/-molecular high-throughput sequencing data. The idea of PISA is trying to process different kinds of single-cell/-molecular data into the universal file format with high performance. It is flexible and *NOT* designed for a specific library or platform. Users could use it to combine with the current-stat-of-art software to normalize and analyze sequencing data.
+PISA is a suite of programs for processing and interacting with single-cell/-molecular high-throughput sequencing fastq and bam file. The idea of PISA is trying to integrate cell barcodes and molecular barcodes (UMIs) into plain fastq files. Users could perform quality control, alignment, or assembly with the current-stat-of-art software for the fastqs. And further, use PISA to parse the barcodes as tag information in the bam file. Users can also use PISA to perform selection, correction, and summary tags of bams. So PISA is flexible and *NOT* designed for a specific library or platform.
 
 # INSTALL
 ```
@@ -8,14 +8,21 @@ $ make
 ```
 
 # SYNOPSIS
+
+### Parse and put all barcodes information into the read names of the FASTQ+ files. The FASTQ+ is a variant of the standard FASTQ format, can be used like FASTQ.
+
 PISA [parse](https://github.com/shiquan/PISA/wiki/2.-Parse-cell-barcodes-and-UMIs-from-raw-FASTQ) -config read_structure.json -1 reads.fq -report fastq_report.csv reads_1.fq.gz reads_2.fq.gz
 
+### Convert the barcodes in the read name to tags of the SAM file and export into BAM 
 PISA [sam2bam](https://github.com/shiquan/PISA/wiki/3.-sam2bam) -report alignment_report.csv in.sam -o out.bam
 
+### Annotate reads and add annotation tags in the BAM
 PISA [anno](https://github.com/shiquan/PISA/wiki/4.-Annotate-alignment-records-with-GTF-or-BED) -gtf refdata-cellranger-GRCh38-3.0.0/genes/genes.gtf -o anno.bam -@ 5 -report anno_report.csv aln.bam
 
+### Correct barcodes in each block of reads, like the reads have the same cell barcode and gene tags
 PISA [corr](https://github.com/shiquan/PISA/wiki/5.-UMI-or-Barcode-correction) -tag UR -new-tag UB -tags-block CB,GN -cr -o final.bam -@ 5 anno.bam
 
+### Count gene expression based on cell barcode, gene and UMI tags
 PISA [count](https://github.com/shiquan/PISA/wiki/6.-Count-gene-expression-or-peak-signals-from-annotated-BAM) -tag CB -anno-tag GN -umi UB -outdir raw_gene_expression -@ 5 final.bam
 
 # TODO list
