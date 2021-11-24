@@ -1,6 +1,6 @@
 ## Prepare the raw data and reference
 
-* Download raw data: `http://cf.10xgenomics.com/samples/cell-exp/3.0.0/pbmc_1k_v3/pbmc_1k_v3_fastqs.tar`
+* Download raw data: `http://cf.10xgenomics.com/samples/cell-exp/3.0.0/pbmc_1k_v3/pbmc_1k_v3_fastqs.tar` (5.2G)
 * STAR index of reference and GTF annotation file can be download here: `http://cf.10xgenomics.com/supp/cell-exp/refdata-cellranger-GRCh38-3.0.0.tar.gz`; or you can manually index the reference, we not include details about indexing here
 * Cell barcode and UMI configure file: https://github.com/shiquan/PISA_docs/raw/master/example/10X_3end_scRNA_readStructV3.json
 
