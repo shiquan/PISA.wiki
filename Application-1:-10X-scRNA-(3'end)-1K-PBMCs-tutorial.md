@@ -7,7 +7,6 @@
 ## The third-party programs we will use
 * STAR (https://github.com/alexdobin/STAR)
 * sambamba (https://lomereiter.github.io/sambamba/)
-* picard.jar (https://broadinstitute.github.io/picard/)
 
 ## Tutorial
 Around 50G is required for the STAR index. And 5 threads are used in the tutorial.
