@@ -1,6 +1,6 @@
 ## Prepare the raw data and reference
 * Download raw data: `http://cf.10xgenomics.com/samples/cell-exp/3.0.0/pbmc_1k_v3/pbmc_1k_v3_fastqs.tar` (5.2G)
-* STAR index of reference and GTF annotation file can be download here: `http://cf.10xgenomics.com/supp/cell-exp/refdata-cellranger-GRCh38-3.0.0.tar.gz` (11G); or you can manually index the reference, we not include details about indexing here
+* Here we use STAR to align the reads, but users can select other software for different preferences or applications. To build the genome index of STAR has beyond the scope of this tutorial, but you can read from [here](https://github.com/alexdobin/STAR/blob/master/doc/STARmanual.pdf) or download from [CNGB](https://ftp.cngb.org/pub/CNSA/data2/CNP0000906/).
 * Cell barcode and UMI configure file: https://github.com/shiquan/PISA_docs/raw/master/example/10X_3end_scRNA_readStructV3.json
 
 ## The third-party programs we will use
@@ -30,7 +30,6 @@ Q30 bases in Reads,90.2%
 ```
 
 ### 2. Align reads with STAR
-Here we use STAR to align the reads, but users can select other software for different perference or application. To build the genome index of STAR has beyond the scope of this tutoiral, but you can read from [here](https://github.com/alexdobin/STAR/blob/master/doc/STARmanual.pdf) or download from [CNGB](https://ftp.cngb.org/pub/CNSA/data2/CNP0000906/).
 
 To get identical results with 10X's Cell Ranger, you need use 10X's gtf to index genome and annotate BAM as they modified it from original ENSEMBL gtf.
 
