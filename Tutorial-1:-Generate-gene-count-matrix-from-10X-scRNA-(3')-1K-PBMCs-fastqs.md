@@ -105,8 +105,52 @@ $ PISA count -tag CB -anno-tag GN -umi UB -outdir raw_gene_expression -@ 5 final
 ```
 
 Note:
-The directory *raw_gene_expression* includes the raw gene expression matrix in MEX format. Users can future select the valid cells and filter empty drops from this matrix. For more information about cell selection, please refer to [EmptyDrops](https://bioconductor.org/packages/release/bioc/html/DropletUtils.html) or [SoupX](https://github.com/constantAmateur/SoupX).
+The directory *raw_gene_expression* includes the raw gene expression matrix in MEX format. 
 
+### 8. Cell selection with DropletUtils
+In the last step, we generate a raw gene expression matrix. By using R package [DropletUtils](), we select "valid' cell barcodes from this raw matrix and generate a filtered gene expression matrix in the end. 
 
-### Notes
-Analysis results of cellrangerV3 of the same data can be found at [https://support.10xgenomics.com/single-cell-gene-expression/datasets/3.0.0/pbmc_1k_v3](https://support.10xgenomics.com/single-cell-gene-expression/datasets/3.0.0/pbmc_1k_v3).
+```
+# load required packages
+require(DropletUtils)
+require(SingleCellExperiment)
+require(Matrix)
+
+## the function to read MEX matrix folder 
+readmex <- function(mex_dir){
+  barcode.path <- paste0(mex_dir, "/barcodes.tsv.gz")
+  features.path <- paste0(mex_dir, "/features.tsv.gz")
+  matrix.path <- paste0(mex_dir, "/matrix.mtx.gz")
+  mat <- readMM(file = matrix.path)
+  feature.names = read.delim(features.path,
+                             header = FALSE,
+                             stringsAsFactors = FALSE)
+  barcode.names = read.delim(barcode.path,
+                             header = FALSE,
+                             stringsAsFactors = FALSE)
+  colnames(mat) = barcode.names$V1
+  rownames(mat) = feature.names$V1
+  mat
+}
+
+# Read raw MEX file into a sparse matrix
+counts <- readmex("~/Downloads/bam/raw_gene_expression/")
+
+# Read sparse matrix as a SingleCellExperiment object
+sce <- SingleCellExperiment(list('counts' = counts))
+
+# Run barcodeRanks function from DropletUtils, see ref for details
+br.out <- barcodeRanks(sce)
+
+# Get all barcodes above the inflection point
+filter_bcs <- rownames(br.out)[br.out$total >metadata(br.out)$inflection]
+
+# the filer matrix
+filter_counts <- counts[,filter_bcs]
+
+# write file to new folder in 10X format for further use
+write10xCounts("~/Downloads/bam/filtered_gene_expression", filter_counts)
+```
+### ref
+* https://bioconductor.org/packages/release/bioc/vignettes/DropletUtils/inst/doc/DropletUtils.html
+* https://support.10xgenomics.com/single-cell-gene-expression/datasets/3.0.0/pbmc_1k_v3
