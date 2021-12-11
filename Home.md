@@ -30,16 +30,24 @@ PISA [corr](https://github.com/shiquan/PISA/wiki/5.-UMI-or-Barcode-correction) -
 PISA [count](https://github.com/shiquan/PISA/wiki/6.-Count-gene-expression-or-peak-signals-from-annotated-BAM) -tag CB -anno-tag GN -umi UB -outdir raw_gene_expression -@ 5 final.bam
 
 # TODO list
-* Support loom output
-* Export unspliced matrix for velocity
-* Upgrade `PISA parse` for faster process fastqs.
+* Assemble reads original from one molecule;
+* Implement new designed and more user-friendly `parse`;
+* *Support loom output (frozen)*;
+* <s>Export unspliced matrix for velocity;</s>
+* <s>Upgrade `PISA parse` for faster process fastqs.</s>
 
 # CHANGLOG
+<details>
+<summary>v0.10b 2021/12/09</summary>
 
+* `PISA count` now has `-velo` option to export unspliced and spliced matrix together. For velocity analysis, remember to use `-intron` to annotate reads.
+* `PISA parse` support multi-threads.
+
+</details>
 <details>
 <summary>v0.10a 2021/11/06</summary>
 
-* `PISA count` support count spliced and unspliced reads by using `-ttype` option.
+* `PISA count` support count spliced and unspliced reads.
 * `PISA count` support count from multiple bam files.
 
 </details>
