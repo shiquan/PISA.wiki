@@ -19,7 +19,7 @@ PISA [sam2bam](https://github.com/shiquan/PISA/wiki/3.-sam2bam) -report alignmen
 
 **Annotate reads and add annotation tags in the BAM**
 
-PISA [anno](https://github.com/shiquan/PISA/wiki/4.-Annotate-alignment-records-with-GTF-or-BED) -gtf refdata-cellranger-GRCh38-3.0.0/genes/genes.gtf -o anno.bam -@ 5 -report anno_report.csv aln.bam
+PISA [anno](https://github.com/shiquan/PISA/wiki/4.-Annotate-alignment-records-with-GTF-or-BED) -gtf genes.gtf -o anno.bam -@ 5 -report anno_report.csv aln.bam
 
 **Correct barcodes in each block of reads. In this example, the block defined as the reads has the same cell barcode and gene tags.**
 
