@@ -44,6 +44,13 @@ PISA [count](https://github.com/shiquan/PISA/wiki/6.-Count-gene-expression-or-pe
 * `PISA parse` support multi-threads.
 
 </details>
+
+<details>
+<summary>v0.10 2022/01/06</summary>
+
+* Update bam2frag, export a fragment file compatible with 10X cellranger-ATAC.
+
+</details>
 <details>
 <summary>v0.10a 2021/11/06</summary>
 
