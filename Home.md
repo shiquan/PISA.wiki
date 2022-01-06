@@ -38,17 +38,16 @@ PISA [count](https://github.com/shiquan/PISA/wiki/6.-Count-gene-expression-or-pe
 
 # CHANGLOG
 <details>
+<summary>v0.10 2022/01/06</summary>
+
+* Update `bam2frag`, export a fragment file compatible with 10X cellranger-ATAC.
+
+</details>
+<details>
 <summary>v0.10b 2021/12/09</summary>
 
 * `PISA count` now has `-velo` option to export unspliced and spliced matrix together. For velocity analysis, remember to use `-intron` to annotate reads.
 * `PISA parse` support multi-threads.
-
-</details>
-
-<details>
-<summary>v0.10 2022/01/06</summary>
-
-* Update bam2frag, export a fragment file compatible with 10X cellranger-ATAC.
 
 </details>
 <details>
