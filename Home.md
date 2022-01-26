@@ -30,7 +30,7 @@ PISA [corr](https://github.com/shiquan/PISA/wiki/5.-UMI-or-Barcode-correction) -
 PISA [count](https://github.com/shiquan/PISA/wiki/6.-Count-gene-expression-or-peak-signals-from-annotated-BAM) -tag CB -anno-tag GN -umi UB -outdir raw_gene_expression -@ 5 final.bam
 
 # TODO list
-* New parse strategy for cell hash and CITEseq.
+* Implement parse strategy for cell hash and CITEseq.
 * Assemble reads original from one molecule;
 * Implement new designed and more user-friendly `parse`;
 * *Support loom output (frozen)*;
