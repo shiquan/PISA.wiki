@@ -6,6 +6,8 @@ $ git clone https://github.com/shiquan/PISA
 $ cd PISA
 $ make
 ```
+# How to cite
+PISA paper is still under review, at this moment you can cite the website (https://github.com/shiquan/PISA/) in your manuscript.
 
 # SYNOPSIS
 
