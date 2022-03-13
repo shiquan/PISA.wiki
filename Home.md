@@ -1,4 +1,4 @@
-PISA is a suite of programs for processing and interacting with single-cell/-molecular high-throughput sequencing fastq and bam file. The idea of PISA is trying to integrate cell barcodes and molecular barcodes (UMIs) into plain fastq files. Users could perform quality control, alignment, or assembly with the current-stat-of-art software for the fastqs. And further, use PISA to parse the barcodes as tag information in the bam file. Users can also use PISA to perform selection, correction, and summary tags of bams. So PISA is flexible and *NOT* designed for a specific library or platform.
+PISA is designed for single-cell experiments. It's a collection of programs to process FASTQ and BAM files, including annotation, barcode correction, feature counting, and more. The idea of PISA is trying to integrate cell barcodes and molecular barcodes (UMIs) into plain FASTQ, the FASTQ+ format, but without changing its original property. Users could use current-state-of-art software to perform quality control, alignment, or even assembly for the FASTQ+ without a further update.
 
 # INSTALL
 Prerequisite: from v0.11a, `openmp` is required to install in your system.
