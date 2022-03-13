@@ -1,6 +1,8 @@
 PISA is a suite of programs for processing and interacting with single-cell/-molecular high-throughput sequencing fastq and bam file. The idea of PISA is trying to integrate cell barcodes and molecular barcodes (UMIs) into plain fastq files. Users could perform quality control, alignment, or assembly with the current-stat-of-art software for the fastqs. And further, use PISA to parse the barcodes as tag information in the bam file. Users can also use PISA to perform selection, correction, and summary tags of bams. So PISA is flexible and *NOT* designed for a specific library or platform.
 
 # INSTALL
+Prerequisite: from v0.11a, `openmp` is required to install in your system.
+
 ```
 $ git clone https://github.com/shiquan/PISA
 $ cd PISA
@@ -40,6 +42,12 @@ PISA [count](https://github.com/shiquan/PISA/wiki/6.-Count-gene-expression-or-pe
 * <s>Upgrade `PISA parse` for faster process fastqs.</s>
 
 # CHANGLOG
+<details>
+<summary>v0.11a 2022/03/13</summary>
+
+* Add `counts2`, count peaks X cells matrix from the fragment file.
+
+</details>
 <details>
 <summary>v0.10 2022/01/06</summary>
 
