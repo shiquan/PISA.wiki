@@ -223,6 +223,23 @@ GTCCTTTGATCAGTATAATTTTTTAAAGTTACTTTGTCA	*	NM:i:1	ms:i:436	AS:i:436	nn:i:0	tp:A:P
 
 # CHANGLOG
 <details>
+<summary>v0.12b 2022/04/26</summary>
+
+* Bugs fixed.
+* Change compress level of BGZF from 6 to 2, speed up few tools.
+* Now accept unorder GTFs
+* New tool `gtfmt` introduced to format a GTF file.
+* Add manual and FASTQ+ specification.
+
+</details>
+<details>
+<summary>v0.12a 2022/03/31</summary>
+
+* Add `parse2`.
+
+</details>
+
+<details>
 <summary>v0.11a 2022/03/13</summary>
 
 * Add `counts2`, count peaks X cells matrix from the fragment file.
