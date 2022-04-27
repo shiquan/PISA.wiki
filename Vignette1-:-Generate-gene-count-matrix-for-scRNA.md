@@ -51,12 +51,12 @@ A00228:279:HFWFVDMXX:1:1101:8486:1000	0	chr19	12748180	255	1S90M	*	0	0NACAAAGTCC
 And the summary.
 ```
 $ cat alignment_report.csv
-Raw reads,66601887
-Mapped reads,63566768 (95.44%)
-Plus strand,35880205
-Minus strand,27686563
-Mitochondria ratio,6.79%
-Mapping quality corrected reads,1031320
+Raw reads,65090778
+Mapped reads,62255922 (95.64%)
+Plus strand,35035609
+Minus strand,27220313
+Mitochondria ratio,7.36%
+Mapping quality corrected reads,494641
 ```
 
 ### 4. Sort BAM by genomics coordinate (Optional)
