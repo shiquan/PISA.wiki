@@ -12,21 +12,14 @@ Around 50G is required for the STAR index. And 5 threads are used in the tutoria
 
 ### 1. Parse cell barcode and UMI
 ```
-$ PISA parse -config 10X_3end_scRNA_readStructV3.json -1 reads.fq -report fastq_report.csv pbmc_1k_v3_S1_L001_R1_001.fastq.gz,bmc_1k_v3_S1_L002_R1_001.fastq.gz pbmc_1k_v3_S1_L001_R2_001.fastq.gz,pbmc_1k_v3_S1_L002_R2_001.fastq.gz
-```
-This step generates FASTQ+ files and correct cell barcodes if the white list is supplied. In this test, we didn't set white list, so `matched barcodes` in the report is 0.
-```
-$ head fastq_report.csv
+parse2 -rule 'CR,R1:1-16,3M-february-2018.txt.gz,CB,1;UR,R1:17-28;R1,R2' pbmc_1k_v3_fastqs/pbmc_1k_v3_S1_L001_R1_001.fastq.gz,pbmc_1k_v3_fastqs/pbmc_1k_v3_S1_L002_R1_001.fastq.gz pbmc_1k_v3_fastqs/pbmc_1k_v3_S1_L001_R2_001.fastq.gz,pbmc_1k_v3_fastqs/pbmc_1k_v3_S1_L002_R2_001.fastq.gz -nw  -1 reads.fq 
+
 Number of Fragments,66601887
-Fragments pass QC,66601887
-Fragments with Exactly Matched Barcodes,0
-Fragments with Failed Barcodes,0
-Fragments Filtered on Low Quality,0
-Fragments Filtered on Unknown Sample Barcodes,0
-Q30 bases in Cell Barcode,94.1%
-Q30 bases in Sample Barcode,0.0%
-Q30 bases in UMI,92.7%
-Q30 bases in Reads,90.2%
+Fragments pass QC,65090778
+Fragments with Exactly Matched Barcodes,63258943
+Fragments with Failed Barcodes,1511109
+[2022-04-27 20:26:23] Real time: 559.395 sec; CPU: 830.132 sec; Peak RSS: 8.753 GB.
+
 ```
 
 ### 2. Align reads with STAR
