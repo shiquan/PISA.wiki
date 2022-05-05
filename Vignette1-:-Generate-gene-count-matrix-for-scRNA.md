@@ -9,15 +9,15 @@
 * STAR (https://github.com/alexdobin/STAR)
 * sambamba (https://lomereiter.github.io/sambamba/)
 
-## Tutorial
-Around 50G is required for the STAR index. And 5 threads are used in the tutorial.
+## Step by step tutorial
 
 ### 1. Parse cell barcode and UMI
 
 ```
-# 10X cell barcode white list
-wget -c https://github.com/10XGenomics/cellranger/blob/master/lib/python/cellranger/barcodes/translation/3M-february-2018.txt.gz
-PISA parse2 -rule 'CR,R1:1-16,3M-february-2018.txt.gz,CB,1;UR,R1:17-28;R1,R2' pbmc_1k_v3_fastqs/pbmc_1k_v3_S1_L001_R1_001.fastq.gz,pbmc_1k_v3_fastqs/pbmc_1k_v3_S1_L002_R1_001.fastq.gz pbmc_1k_v3_fastqs/pbmc_1k_v3_S1_L001_R2_001.fastq.gz,pbmc_1k_v3_fastqs/pbmc_1k_v3_S1_L002_R2_001.fastq.gz -nw  -1 reads.fq 
+# Download 10X cell barcode white list
+$ wget -c https://github.com/10XGenomics/cellranger/blob/master/lib/python/cellranger/barcodes/translation/3M-february-2018.txt.gz
+
+$ PISA parse2 -rule 'CR,R1:1-16,3M-february-2018.txt.gz,CB,1;UR,R1:17-28;R1,R2' pbmc_1k_v3_fastqs/pbmc_1k_v3_S1_L001_R1_001.fastq.gz,pbmc_1k_v3_fastqs/pbmc_1k_v3_S1_L002_R1_001.fastq.gz pbmc_1k_v3_fastqs/pbmc_1k_v3_S1_L001_R2_001.fastq.gz,pbmc_1k_v3_fastqs/pbmc_1k_v3_S1_L002_R2_001.fastq.gz -nw  -1 reads.fq 
 
 Number of Fragments,66601887
 Fragments pass QC,65090778
