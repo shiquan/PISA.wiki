@@ -214,6 +214,7 @@ GTCCTTTGATCAGTATAATTTTTTAAAGTTACTTTGTCA	*	NM:i:1	ms:i:436	AS:i:436	nn:i:0	tp:A:P
 ```
 
 # TODO list
+* Support Stereo-seq and Visium
 * Speed up `PISA count` and `PISA corr`.
 * Implement parse strategy for cell hash and CITEseq.
 * <s>Assemble reads original from one molecule;</s>
