@@ -12,7 +12,7 @@ $ make
 PISA paper is still under review, at this moment you can cite the website (https://github.com/shiquan/PISA/) in your manuscript.
 
 #  Quick start.
-The following test data can be found at {\ttfamily PISA/demo} directory.
+The following test data can be found at `PISA/demo` directory.
 ```
 $ cd demo
 
@@ -224,6 +224,12 @@ GTCCTTTGATCAGTATAATTTTTTAAAGTTACTTTGTCA	*	NM:i:1	ms:i:436	AS:i:436	nn:i:0	tp:A:P
 * <s>Upgrade `PISA parse` for faster process fastqs.</s>
 
 # CHANGLOG
+<details>
+<summary>v0.12 2022/06/18</summary>
+
+* Fix the number of records in MEX file.
+
+</details>
 <details>
 <summary>v0.12b 2022/04/26</summary>
 
