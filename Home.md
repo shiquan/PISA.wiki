@@ -9,7 +9,7 @@ $ cd PISA
 $ make
 ```
 # How to cite
-PISA paper is still under review, at this moment you can cite the website (https://github.com/shiquan/PISA/) in your manuscript.
+Quan Shi, Shiping Liu, Karsten Kristiansen, Longqi Liu, The FASTQ+ format and PISA, Bioinformatics, 2022;, btac562, https://doi.org/10.1093/bioinformatics/btac562
 
 #  Quick start.
 The following test data can be found at `PISA/demo` directory.
