@@ -101,7 +101,7 @@ $ PISA corr -tag UR -new-tag UB -tags-block CB,GN -cr -o final.bam -@ 5 anno.bam
 ### 7. Generate Cell X Gene expression matrix
 ```
 $ mkdir raw_gene_expression
-$ PISA count -tag CB -anno-tag GN -umi UB -outdir raw_gene_expression -@ 5 final.bam
+$ PISA count -tags CB -anno-tag GN -umi UB -outdir raw_gene_expression -@ 5 final.bam
 [2021-11-25 17:07:33] Real time: 74.243 sec; CPU: 170.052 sec; Peak RSS: 1.207 GB.
 ```
 
