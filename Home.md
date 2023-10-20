@@ -214,9 +214,10 @@ GTCCTTTGATCAGTATAATTTTTTAAAGTTACTTTGTCA	*	NM:i:1	ms:i:436	AS:i:436	nn:i:0	tp:A:P
 ```
 
 # TODO list
-* Support Stereo-seq and Visium
-* Speed up `PISA count` and `PISA corr`.
-* Implement parse strategy for cell hash and CITEseq.
+* Improve multi-threads performance.
+* <s>Support Stereo-seq and Visium <s>
+* <s>Speed up `PISA count` and `PISA corr`.<s>
+* *Implement parse strategy for cell hash and CITEseq (frozen)*.
 * <s>Assemble reads original from one molecule;</s>
 * <s>Implement new designed and more user-friendly `parse`;</s>
 * *Support loom output (frozen)*;
@@ -224,6 +225,16 @@ GTCCTTTGATCAGTATAATTTTTTAAAGTTACTTTGTCA	*	NM:i:1	ms:i:436	AS:i:436	nn:i:0	tp:A:P
 * <s>Upgrade `PISA parse` for faster process fastqs.</s>
 
 # CHANGLOG
+<details>
+<summary>v1.0a 2023/10/20</summary>
+
+* Major update.
+* New `callept` method introduced. Check EPT paper for details.
+* New `mergebed` and `annobed` methods added.
+* New `-vcf-ss` and `-alt-ref` now added to `PISA anno` 
+* `PISA count` can count bin and chromosome expression.
+
+</details>
 <details>
 <summary>v0.12 2022/06/18</summary>
 
